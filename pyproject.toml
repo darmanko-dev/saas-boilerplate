@@ -1,0 +1,57 @@
+[tool.poetry]
+name = "saas-boilerplate"
+version = "0.1.0"
+description = "Boilerplate SaaS backend — Django 5 + DRF + django-tenants"
+authors = ["Ansar"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+django = "^5.1"
+djangorestframework = "^3.15"
+django-tenants = "^3.7"
+djangorestframework-simplejwt = "^5.3"
+django-filter = "^24.3"
+django-cors-headers = "^4.4"
+django-storages = "^1.14"
+django-redis = "^5.4"
+dj-database-url = "^2.2"
+celery = {extras = ["redis"], version = "^5.4"}
+psycopg2-binary = "^2.9"
+gunicorn = "^22.0"
+pillow = "^10.4"
+boto3 = "^1.35"
+whitenoise = "^6.7"
+python-decouple = "^3.8"
+requests = "^2.32"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+pytest-django = "^4.9"
+pytest-cov = "^5.0"
+factory-boy = "^3.3"
+black = "^24.8"
+isort = "^5.13"
+flake8 = "^7.1"
+django-debug-toolbar = "^4.4"
+ipython = "^8.27"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
+known_django = ["django", "rest_framework"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "DJANGO", "FIRSTPARTY", "LOCALFOLDER"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --cov=apps --cov-report=term-missing"
